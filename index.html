@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QuizCraft</title>
+<title>QuizCraft — Elasticity</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -384,31 +384,31 @@ let quizQs = [], curQ = 0, score = 0, studentName = "", quizAnswers = [], quizSt
 
 // ── DEFAULT QUESTIONS ──────────────────────────────────────────
 const defaults = [
-  { id:1, text:"Which of the following represents the dimension of velocity?", options:["[LT⁻¹]","[L²T⁻¹]","[LT]","[T⁻¹L⁻¹]"], answer:0 },
-  { id:2, text:"The dimensional formula for force is:", options:["[MLT⁻¹]","[MLT⁻²]","[M²LT⁻²]","[ML²T⁻²]"], answer:1 },
-  { id:3, text:"Which of the following is NOT a fundamental quantity?", options:["Length","Mass","Time","Velocity"], answer:3 },
-  { id:4, text:"The SI unit of electric current is:", options:["Volt","Ohm","Ampere","Coulomb"], answer:2 },
-  { id:5, text:"What is the dimensional formula of work?", options:["[ML²T⁻²]","[MLT⁻²]","[M²LT⁻²]","[ML²T⁻¹]"], answer:0 },
-  { id:6, text:"Which of the following has the same dimensions as pressure?", options:["Energy","Force/Area","Work","Momentum"], answer:1 },
-  { id:7, text:"The dimensional formula of density is:", options:["[ML⁻³]","[M⁻¹L³]","[ML³]","[M⁰L⁻³]"], answer:0 },
-  { id:8, text:"Which of the following is a derived unit?", options:["Metre","Second","Newton","Kilogram"], answer:2 },
-  { id:9, text:"The dimension of acceleration is:", options:["[LT⁻¹]","[LT⁻²]","[L²T⁻²]","[MT⁻²]"], answer:1 },
-  { id:10, text:"Which equation is dimensionally correct?", options:["v = u + at","v = ut + a","v = u + t²","v = u + at²"], answer:0 },
-  { id:11, text:"The dimensional formula of momentum is:", options:["[MLT⁻¹]","[MLT⁻²]","[ML²T⁻¹]","[M²LT⁻¹]"], answer:0 },
-  { id:12, text:"Which of the following has dimension [ML²T⁻²]?", options:["Force","Power","Energy","Pressure"], answer:2 },
-  { id:13, text:"The SI base unit of temperature is:", options:["Celsius","Kelvin","Fahrenheit","Joule"], answer:1 },
-  { id:14, text:"Power is defined as:", options:["Work × Time","Work / Time","Force × Time","Energy × Time"], answer:1 },
-  { id:15, text:"Dimensional formula of power is:", options:["[ML²T⁻³]","[ML²T⁻²]","[MLT⁻²]","[MLT⁻³]"], answer:0 },
-  { id:16, text:"Which of the following is dimensionless?", options:["Strain","Force","Energy","Velocity"], answer:0 },
-  { id:17, text:"The dimensional formula of gravitational constant G is:", options:["[M⁻¹L³T⁻²]","[MLT⁻²]","[M⁻²L³T⁻²]","[ML²T⁻¹]"], answer:0 },
-  { id:18, text:"Which quantity has dimension [ML⁻¹T⁻²]?", options:["Pressure","Energy","Power","Momentum"], answer:0 },
-  { id:19, text:"Which of the following is NOT an SI base unit?", options:["Ampere","Kelvin","Newton","Mole"], answer:2 },
-  { id:20, text:"The dimensional formula of frequency is:", options:["[T⁻¹]","[T]","[L⁻¹]","[M⁻¹]"], answer:0 },
-  { id:21, text:"Which expression is dimensionally inconsistent?", options:["s = ut + ½at²","v² = u² + 2as","F = ma","v = u + at²"], answer:3 },
-  { id:22, text:"The SI unit of pressure is:", options:["Pascal","Newton","Joule","Watt"], answer:0 },
-  { id:23, text:"If force = mass × acceleration, what is the unit of force?", options:["kg m s⁻¹","kg m s⁻²","kg m² s⁻²","kg s⁻²"], answer:1 },
-  { id:24, text:"Which quantity has the same dimension as work done?", options:["Power","Energy","Force","Pressure"], answer:1 },
-  { id:25, text:"Which of the following represents the correct dimensional formula of velocity squared?", options:["[L²T⁻²]","[LT⁻²]","[L²T⁻¹]","[LT⁻¹]"], answer:0 }
+  { id:1, text:"Elasticity is the property of a body to:", options:["Permanently change its shape","Return to original shape after deforming force is removed","Resist all forces","Absorb heat energy"], answer:1 },
+  { id:2, text:"The SI unit of stress is:", options:["Newton","Joule","Pascal (N/m²)","Watt"], answer:2 },
+  { id:3, text:"Strain is defined as:", options:["Force per unit area","Change in dimension divided by original dimension","Restoring force per unit volume","Mass per unit volume"], answer:1 },
+  { id:4, text:"Which of the following is TRUE about strain?", options:["Its unit is Pascal","Its unit is Newton","It is dimensionless (no unit)","Its unit is kg/m²"], answer:2 },
+  { id:5, text:"Hooke's Law states that within the elastic limit:", options:["Stress is inversely proportional to strain","Stress is equal to strain","Stress is directly proportional to strain","Strain is independent of stress"], answer:2 },
+  { id:6, text:"Young's Modulus is the ratio of:", options:["Volumetric stress to volumetric strain","Shear stress to shear strain","Longitudinal stress to longitudinal strain","Pressure to volume change"], answer:2 },
+  { id:7, text:"Which elastic modulus applies to liquids and gases as well as solids?", options:["Young's Modulus","Shear Modulus","Modulus of Rigidity","Bulk Modulus"], answer:3 },
+  { id:8, text:"The Shear Modulus (Modulus of Rigidity) for liquids is:", options:["Very large","Equal to Young's Modulus","Zero","Equal to Bulk Modulus"], answer:2 },
+  { id:9, text:"A material that does NOT return to its original shape after the deforming force is removed is called:", options:["Elastic","Brittle","Plastic","Rigid"], answer:2 },
+  { id:10, text:"Which point on the stress-strain curve marks the last point where Hooke's Law is perfectly obeyed?", options:["Elastic limit","Upper yield point","Proportional limit","Ultimate tensile strength"], answer:2 },
+  { id:11, text:"Beyond the elastic limit, the deformation of a body becomes:", options:["Temporary","Permanent","Zero","Proportional to stress"], answer:1 },
+  { id:12, text:"The formula for Young's Modulus Y is:", options:["Y = F·A / (L·ΔL)","Y = F·L / (A·ΔL)","Y = ΔL·A / (F·L)","Y = F / (A·L·ΔL)"], answer:1 },
+  { id:13, text:"Which of the following materials has the HIGHEST Young's Modulus (is stiffest)?", options:["Rubber","Aluminium","Steel","Copper"], answer:2 },
+  { id:14, text:"The elastic potential energy stored per unit volume in a stretched wire equals:", options:["Stress × Strain","½ × Stress × Strain","2 × Stress × Strain","Stress / Strain"], answer:1 },
+  { id:15, text:"Poisson's Ratio is the ratio of:", options:["Longitudinal strain to lateral strain","Lateral strain to longitudinal strain (magnitude)","Stress to strain","Shear stress to normal stress"], answer:1 },
+  { id:16, text:"The practically possible range of Poisson's Ratio is:", options:["−1 to 1","0 to 1","0 to 0.5","−0.5 to 0.5"], answer:2 },
+  { id:17, text:"When a uniform pressure P is applied on all sides of a body, the type of stress produced is called:", options:["Tensile stress","Shear stress","Volumetric (hydraulic) stress","Compressive stress"], answer:2 },
+  { id:18, text:"The point on the stress-strain curve at which the wire can withstand maximum stress is called:", options:["Elastic limit","Proportional limit","Ultimate tensile strength","Lower yield point"], answer:2 },
+  { id:19, text:"Which of these substances has the LOWEST Bulk Modulus (most compressible)?", options:["Steel","Copper","Water","Air (gas)"], answer:3 },
+  { id:20, text:"A wire of length 2 m is stretched by 2 mm. What is the longitudinal strain?", options:["0.001","0.01","0.1","1.0"], answer:0 },
+  { id:21, text:"The compressibility of a material is defined as:", options:["Bulk Modulus × Volume","1 / Bulk Modulus","Bulk Modulus / Pressure","Pressure × Volume"], answer:1 },
+  { id:22, text:"In the stress-strain curve, 'necking' refers to:", options:["The region obeying Hooke's Law","The point of maximum stress","The thinning of the wire just before fracture","The elastic limit point"], answer:2 },
+  { id:23, text:"Which formula gives the Bulk Modulus B?", options:["B = P·V / ΔV","B = −P·V / ΔV","B = ΔV / (P·V)","B = P / V"], answer:1 },
+  { id:24, text:"Steel is said to be MORE elastic than rubber because:", options:["Steel stretches more for the same force","Steel has a lower Young's Modulus","Steel returns more precisely to its original shape (higher Y)","Steel is harder to compress"], answer:2 },
+  { id:25, text:"The area under the stress-strain graph (up to a given point) represents:", options:["The Young's Modulus of the material","The breaking stress","Energy stored per unit volume","The Poisson's Ratio"], answer:2 }
 ];
 
 // ── INIT ───────────────────────────────────────────────────────
